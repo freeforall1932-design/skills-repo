@@ -1416,6 +1416,10 @@ def validate_domain_tree(src_root: Path = DOMAIN_SRC) -> list[str]:
             problems.append(f"{label}: method has {len(steps)} numbered steps; 6 to 10 required")
         if "```" not in _section(text, "evidence"):
             problems.append(f"{label}: evidence section holds no inline template (fenced block)")
+        pre = _section(text, "preflight").lower()
+        if not re.search(r"missing|absent|none reachable|not installed|not detected", pre):
+            problems.append(f"{label}: preflight names no missing-tool message — "
+                            "say what happens when the probe fails instead of improvising")
         # --- every covered tool must be checkable without the skill lying - #
         whole = text + "\n" + "\n".join(read(p) for p in sorted(skill_dir.rglob("*.md")) if p != skill_md)
         for tool in entry.get("tools", []):

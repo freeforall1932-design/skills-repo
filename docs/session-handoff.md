@@ -43,7 +43,7 @@ the network, to clone a source it does not have.
 ```bash
 python3 one-skill/build.py all         # rebuild the skill + every mirror + every zip
 python3 one-skill/build.py check       # fail if any published copy is not what the manifest builds
-python3 -m pytest one-skill/tests -q   # 66 tests: fidelity, links, budget, gates, mirrors, domain pack
+python3 -m pytest one-skill/tests -q   # 67 tests: fidelity, links, budget, gates, mirrors, domain pack
 python3 one-skill/build.py pack        # validate + republish the domain skills
 python3 one-skill/build.py stats       # the derived numbers the README is gated on
 python3 one-skill/build.py sync        # re-vendor upstream (needs network for a first clone)

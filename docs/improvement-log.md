@@ -43,7 +43,7 @@ tempting-wrong 0/36; nothing trained — see
 at 7/12 coverage and ~1.9× always-on cost on cross-family tasks, so
 one-skill stays unified. CodeQL's empty matrix was repaired (python +
 actions). Decision records: `docs/decisions.md`; per-source verdicts:
-`docs/capability-matrix.md`; baseline: `docs/baseline.md`. 66 one-skill
+`docs/capability-matrix.md`; baseline: `docs/baseline.md`. 67 one-skill
 tests collected, 28+2 skipped skillopt tests, register baseline unchanged
 at 0.9784.
 

@@ -120,3 +120,21 @@ def test_domain_skills_do_not_duplicate_the_always_on_rules():
         for md in (DOMAIN / name).rglob("*.md"):
             overlap = core_shingles & b._word_shingles(b.read(md))
             assert not overlap, f"{md}: duplicates one-skill text {sorted(overlap)[:1]}"
+
+
+def test_preflight_without_a_missing_tool_message_is_rejected(tmp_path):
+    """The validator must bite when a preflight stops saying what happens
+    when a probe fails — the brief's 'exact check + missing message' rule."""
+    import re
+    import shutil
+
+    (tmp_path / "manifest.json").write_text(
+        (DOMAIN / "manifest.json").read_text(encoding="utf-8"), encoding="utf-8")
+    shutil.copytree(DOMAIN / "re-native", tmp_path / "re-native")
+    skill = tmp_path / "re-native" / "SKILL.md"
+    stripped = re.sub(r"missing|absent|none reachable|not installed|not detected",
+                      "", skill.read_text(encoding="utf-8"), flags=re.I)
+    skill.write_text(stripped, encoding="utf-8")
+    problems = b.validate_domain_tree(tmp_path)
+    assert any("missing-tool message" in p and "re-native" in p for p in problems), \
+        f"validator accepted a preflight with no missing-tool message: {problems}"

@@ -212,7 +212,7 @@ not what the rules cost when a task runs.
 | Always loaded, per request | 2394 / 2400 words | `SKILL.md`, budgeted and enforced by `build.py` (the builder's `split()` count, stricter than `wc -w`); the budget is what forced the prose out of it, not a rounding |
 | On demand | 93k words | 11 reference files, loaded one at a time |
 | Vendored skills | 80 routed, 45 cast-aside records | across ten sources: 25 whole skills, 11 files, 9 vendoring records, each with a reason |
-| Tests | one-skill: 58 test functions · skillopt-integration: 44 test functions | counted by the builder (`build.py stats`); fidelity, links, budgets, determinism, published copies, domain pack, rewards |
+| Tests | one-skill: 59 test functions · skillopt-integration: 44 test functions | counted by the builder (`build.py stats`); fidelity, links, budgets, determinism, published copies, domain pack, rewards |
 
 Source: original caveman benchmarks plus independent replication (JetBrains,
 community tests). These were measured on the standalone registers, not on this merged
