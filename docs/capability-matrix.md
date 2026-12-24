@@ -136,6 +136,31 @@ Built effect of the round: routed skills 78 → 80, references ≈90.5k →
 cast-aside records 41 → 45 (3 new archify internals, 1 antislop
 vendoring record). Baseline in `docs/baseline.md`.
 
+Reference sizes before/after (2026-10-11 → 2026-11-02 pins; words as
+counted by the builder, `str.split()` — not `wc -w`, which disagrees on
+non-breaking spaces; the after column sums to the published 93 588):
+
+| reference | before | after | delta |
+| --- | ---: | ---: | ---: |
+| `SOURCES.md` (provenance, not counted in the 11) | 4 515 | 4 980 | +465 |
+| `code-craft.md` | 15 974 | 15 985 | +11 |
+| `origins.md` | 11 118 | 11 118 | 0 |
+| `responsive-access.md` | 4 808 | 5 592 | +784 |
+| `secure-and-harden.md` | 2 954 | 2 954 | 0 |
+| `setup-repo.md` | 4 486 | 4 754 | +268 |
+| `ship-workflow.md` | 15 483 | 15 513 | +30 |
+| `teach-and-author.md` | 7 055 | 7 055 | 0 |
+| `terse-chat.md` | 4 309 | 4 309 | 0 |
+| `think-first.md` | 5 053 | 5 483 | +430 |
+| `ui-craft.md` | 13 204 | 14 214 | +1 010 |
+| `write-prose.md` | 6 045 | 6 611 | +566 |
+| **11 bucket references** | **90 489** | **93 588** | **+3 099** |
+
+The growth is the source refresh (anti-slop's contrast + affordance work,
+Pocock's carried-file updates) plus the two authored deltas
+(`prose-detect` into `write-prose.md`, `field-practices` into
+`ship-workflow.md`/`code-craft.md`). Four references did not move.
+
 ## Corrections to the brief's pre-verified facts (Oct 28–30 snapshot)
 
 - anti-slop is at **v3.2.25**, not v3.2.7 — and the install wizard the
